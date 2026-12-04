@@ -2,12 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/pipeline-lanjut]
+    branches: [main]
     tags: ["v*"]
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "docs/**"]
   pull_request:
     branches: [main]
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
 
 permissions:
@@ -18,8 +18,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  lint-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v7
-      - run: bash ./ci.sh
+      - name: Checkout kode
+        uses: actions/checkout@v7
+      - name: Siapkan Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Lint dan unit test
+        run: ./ci.sh lint test
+```[cite: 16, 17]
+
+Setelah ditempel:
+1. Klik **Commit changes...** lalu **Commit changes**.
+2. Buka tab **Actions** dan klik *run* paling atas.
+3. **SS** tampilan dua job matrix (`3.11` dan `3.12`) serta log *cache* yang belum ditemukan (*cache miss*), lalu catat durasinya[cite: 17, 26].
+4. Klik **Re-run all jobs**, tunggu selesai, catat durasi barunya, lalu **SS** log *cache* yang dipulihkan (*cache hit*)[cite: 17, 26].
+
+Kirim *screenshot* kalau sudah jalan atau ada *error*.
