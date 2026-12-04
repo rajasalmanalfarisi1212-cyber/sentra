@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: ./ci.sh lint test
+      - run: bash ci.sh lint test
