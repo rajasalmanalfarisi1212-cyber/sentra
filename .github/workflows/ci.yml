@@ -1,21 +1,25 @@
 name: CI
+
 on:
- push:
- branches: [master]
- tags: ["v*]
- paths-ignore: ["**.md"]
- pull_request:
- branches: [master]
- paths-ignore: ["**.md"]
- workflow_dispatch:
+  push:
+    branches: [main, feat/pipeline-lanjut]
+    tags: ["v*"]
+    paths-ignore: ["**.md"]
+  pull_request:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
 permissions:
- contents: read
+  contents: read
+
 concurrency:
- group: ci-${{ github.ref }}
- cancel-in-progress: true
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
- build:
- runs-on: ubuntu-latest
- steps:
-  - uses: actions/checkout@v7
- - run: bash ./ci.sh
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash ./ci.sh
