@@ -1,5 +1,4 @@
 name: CI
-
 on:
   push:
     branches: [main]
@@ -9,14 +8,11 @@ on:
     branches: [main]
     paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   lint-test:
     runs-on: ubuntu-24.04
@@ -26,20 +22,12 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - name: Checkout kode
-        uses: actions/checkout@v7
-      - name: Siapkan Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: |
             requirements.txt
             requirements-dev.txt
-      - name: Lint dan unit test
-        run: ./ci.sh lint test
-```[cite: 16, 17]
-
-3. Klik **Commit changes...** -> **Commit changes**, lalu buka tab **Actions** dan cek *run* terbaru.
-
-Kalau setelah di-*commit* masih merah, **SS** tampilan file `ci.yml` yang sedang di-edit supaya langsung kelihatan baris mana yang salah.
+      - run: ./ci.sh lint test
