@@ -1,18 +1,16 @@
 name: CI
 on:
   push:
-    branches: ["**"]
-  workflow_dispatch:
-jobs:
-  lint-test:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - run: bash ci.sh lint test
+    branches: [main]
+    tags: ["v*"]  
+    paths-ignore: ["**.md", "docs/**"]   
+   pull_request:
+     branches: [main]
+     paths-ignore: ["**.md", "docs/**"]
+     workflow_dispatch:
+ permissions:   
+   contents: read   
+  concurrency:
+     group: ci-${{ github.ref }}
+     cancel-in-progress: true
 
-  build-check:
-    needs: lint-test
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - run: ls -la && echo "Job 2 sukses"
