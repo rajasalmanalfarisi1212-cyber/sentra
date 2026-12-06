@@ -2,11 +2,11 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/laporan-test]
     tags: ["v*"]
     paths-ignore: ["**.md", "docs/**"]
   pull_request:
-    branches: [main]
+    branches: [main, feat/laporan-test]
     paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
 
