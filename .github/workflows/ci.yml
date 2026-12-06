@@ -95,13 +95,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-        - name: Upload laporan test
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: laporan-test-ss2
-          path: laporan/hasil/*.xml
-    - name: Unduh laporan test
+      - name: Unduh laporan test
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
